@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity 1 - Banner with Dropdowns</title>
+    <style>
+        /* Exact layout from your screenshot */
+        body { background-color: #add8e6; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+        .banner-container { background-color: #fdfd96; border: 2px solid #000; padding: 20px; width: 450px; min-height: 120px; }
+        .button-group { display: flex; gap: 5px; margin-top: 20px; }
+        
+        /* Buttons styled to look like the image */
+        .btn-box { 
+            flex: 1; 
+            height: 100px; 
+            width: 140px;
+            background: #e0e0e0; 
+            border: 1px solid #999; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 14px;
+            padding: 5px;
+        }
+
+        /* Styling the dropdowns to fit inside the buttons */
+        select { margin-top: 10px; width: 90%; cursor: pointer; }
+        
+        .add-btn { cursor: pointer; border: none; background: none; font-weight: bold; font-size: 14px; }
+        #item-input { width: 150px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="banner-container" id="main-banner">
+        <h3>Hi there! I'm Pagayao, Abdullah.</h3>
+        <ul id="exploration-list">
+            <li>I'm a CS fresh graduate of EAC Cavite.</li>
+            <li>I have an interest in SQL and anything data related!</li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 20px; width: 450px;">
+        Add New: <input type="text" id="item-input" placeholder="new hobby item">
+    </div>
+
+    <div class="button-group">
+        <!-- Button 1: Choice for Background -->
+        <div class="btn-box">
+            Change banner background
+            <select id="bg-select" onchange="changeBannerBg()">
+                <option value="#fdfd96">Yellow</option>
+                <option value="lightpink">Pink</option>
+                <option value="lightblue">Blue</option>
+                <option value="lightgreen">Green</option>
+            </select>
+        </div>
+        
+        <!-- Button 2: Choice for Font -->
+        <div class="btn-box">
+            Change font family
+            <select id="font-select" onchange="changeFont()">
+                <option value="sans-serif">Default</option>
+                <option value="serif">Serif</option>
+                <option value="cursive">Cursive</option>
+                <option value="monospace">Typewriter</option>
+            </select>
+        </div>
+        
+        <!-- Button 3: Add Item -->
+        <div class="btn-box" style="cursor: pointer;" onclick="addItem()">
+            <span class="add-btn">Add new item on the list</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 1. Change Background using Dropdown
+         */
+        function changeBannerBg() {
+            var banner = document.getElementById('main-banner');
+            var choice = document.getElementById('bg-select').value;
+            banner.style.backgroundColor = choice;
+        }
+
+        /**
+         * 2. Change Font using Dropdown
+         */
+        function changeFont() {
+            var list = document.getElementById('exploration-list');
+            var choice = document.getElementById('font-select').value;
+            list.style.fontFamily = choice;
+        }
+
+        /**
+         * 3. Add Item Logic
+         */
+        function addItem() {
+            var inputField = document.getElementById('item-input');
+            var list = document.getElementById('exploration-list');
+
+            if (inputField.value.trim() !== "") {
+                var newItem = document.createElement('li');
+                newItem.textContent = inputField.value;
+                list.appendChild(newItem);
+                inputField.value = ""; 
+            } else {
+                alert("Please type something first!");
+            }
+        }
+    </script>
+</body>
+</html>
